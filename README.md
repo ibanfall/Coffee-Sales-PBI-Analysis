@@ -49,25 +49,9 @@ Each record represents one sale. The dataset contains **3,547 records** covering
 | `Monthsort` | Numeric month order (1 = Jan, 12 = Dec), used for sorting |
 | `cash_type` | Payment type (cash or card) |
 | `money` | Transaction amount, used as the sales metric in this analysis |
-| `coffee_name` | Drink sold in the transaction |
+| `coffee_name` | Drink sold in the transaction |  
 
-<br/>
-
-## Data Preparation
-
-The data was loaded into Power BI and modeled as a star schema with one fact table and three dimension tables.
-
-### Data Model
-
-| Table | Type | Created In | Main Columns |
-|---|---|---|---|
-| `Fact_Sales` | Fact | Power Query | `TransactionID`, `Date`, `HourKey`, `ProductName`, `SalesAmount` |
-| `Dim_Date` | Dimension | DAX calculated table | `Date`, `DayType`, `MonthName`, `MonthNumber`, `WeekdayName`, `WeekdayNumber`, `WeekStart`, `Year`, `YearMonth` |
-| `Dim_Hour` | Dimension | Power Query | `HourKey`, `HourLabel`, `TimeOfDay`, `TimeOfDaySort` |
-| `Dim_Product` | Dimension | Power Query | `ProductKey`, `ProductName` |
-
-<img width="945" height="612" alt="image" src="https://github.com/user-attachments/assets/3e3d5101-6e3b-44dc-adf0-b77e261fad5d" />
-
+The data was modeled in Power BI as a star schema before analysis. See [Appendix: Data Preparation](#appendix-data-preparation) for the data model and table structure.
 
 <br/>
 
@@ -138,3 +122,22 @@ Based on the findings and insights from this analysis, the following recommendat
 - **No cost or profit data:** The dataset has no ingredient cost, margin, or labor data. Findings describe sales and order volume only, and cannot establish profitability or the best price point.
 - **Limited time window:** The data covers about 13 months, so March is the only month seen in both years. Seasonality and year-over-year growth cannot be confirmed.
 - **No customer or location detail:** Card identifiers are anonymized, and no store location or customer attributes are included, so loyalty, repeat purchase behavior, and location differences cannot be analyzed.
+
+
+<br/>
+
+## Appendix: Data Preparation
+
+The data was loaded into Power BI and modeled as a star schema with one fact table and three dimension tables.
+
+### Data Model
+
+| Table | Type | Created In | Main Columns |
+|---|---|---|---|
+| `Fact_Sales` | Fact | Power Query | `TransactionID`, `Date`, `HourKey`, `ProductName`, `SalesAmount` |
+| `Dim_Date` | Dimension | DAX calculated table | `Date`, `DayType`, `MonthName`, `MonthNumber`, `WeekdayName`, `WeekdayNumber`, `WeekStart`, `Year`, `YearMonth` |
+| `Dim_Hour` | Dimension | Power Query | `HourKey`, `HourLabel`, `TimeOfDay`, `TimeOfDaySort` |
+| `Dim_Product` | Dimension | Power Query | `ProductKey`, `ProductName` |
+
+<img width="945" height="612" alt="image" src="https://github.com/user-attachments/assets/3e3d5101-6e3b-44dc-adf0-b77e261fad5d" />
+
